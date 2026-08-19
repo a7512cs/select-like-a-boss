@@ -5,3 +5,11 @@
   -webkit-user-select: text !important;
   user-select: text !important;
 }
+
+/* Stretched-link overlays: an empty anchor positioned over real text
+   (e.g. clickable cards) steals the mouse, so the text underneath cannot
+   be selected. Let the mouse fall through to the text. Trade-off: those
+   cards stop navigating on click until reload — acceptable in this mode. */
+a:empty {
+  pointer-events: none !important;
+}
