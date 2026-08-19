@@ -19,9 +19,6 @@ Two independent features:
   none` and lets the mouse fall through stretched-link overlays. One-shot —
   a reload restores the page to normal.
 
-Some blocking cannot be beaten: text drawn to `<canvas>`, images, or
-scrambled fonts is not real text, so no extension can select it.
-
 ## Install
 
 1. Open `chrome://extensions`
