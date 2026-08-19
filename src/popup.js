@@ -33,7 +33,7 @@
 
   const markBigBossActive = () => {
     bigBossBtn.disabled = true;
-    bigBossBtn.textContent = 'Big Boss 已啟用（重整可還原）';
+    bigBossBtn.textContent = 'Big Boss active (reload to undo)';
   };
 
   const getDisabledHosts = async () => {
@@ -45,7 +45,7 @@
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab || !tab.url) {
       disableControls();
-      showStatus('無法讀取此分頁');
+      showStatus('Cannot read this tab');
       return;
     }
 
@@ -54,12 +54,12 @@
       url = new URL(tab.url);
     } catch (_e) {
       disableControls();
-      showStatus('此頁面不支援');
+      showStatus('This page is not supported');
       return;
     }
     if (!SUPPORTED_PROTOCOLS.includes(url.protocol)) {
       disableControls();
-      showStatus('此頁面不支援（瀏覽器內建頁面）');
+      showStatus('Not supported on browser pages');
       return;
     }
 
@@ -85,7 +85,7 @@
         reflectDisabledState(disabledNow);
         reloadHint.hidden = false;
       } catch (e) {
-        showStatus(`儲存失敗：${e.message}`);
+        showStatus(`Save failed: ${e.message}`);
       }
     });
 
@@ -105,13 +105,13 @@
         await chrome.action.setBadgeText({ tabId: tab.id, text: BADGE_TEXT });
         markBigBossActive();
       } catch (e) {
-        showStatus(`解鎖失敗：${e.message}`);
+        showStatus(`Unlock failed: ${e.message}`);
       }
     });
   };
 
   init().catch((e) => {
     disableControls();
-    showStatus(`初始化失敗：${e.message}`);
+    showStatus(`Init failed: ${e.message}`);
   });
 })();
