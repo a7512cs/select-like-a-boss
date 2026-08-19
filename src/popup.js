@@ -1,4 +1,5 @@
-/* Popup: per-site toggle for Link-drag Select + one-shot Big Boss Mode. */
+/* Popup: one-shot Big Boss Mode + a single per-site disable switch.
+   Disabled site = the whole extension does nothing there. */
 (() => {
   'use strict';
 
@@ -7,8 +8,8 @@
   const BADGE_COLOR = '#d93025';
 
   const hostEl = document.getElementById('host');
-  const toggleRow = document.getElementById('toggleRow');
-  const siteToggle = document.getElementById('siteToggle');
+  const disableRow = document.getElementById('disableRow');
+  const disableToggle = document.getElementById('disableToggle');
   const reloadHint = document.getElementById('reloadHint');
   const reloadBtn = document.getElementById('reloadBtn');
   const bigBossBtn = document.getElementById('bigBossBtn');
@@ -19,10 +20,15 @@
     statusEl.hidden = false;
   };
 
-  const disableAll = () => {
-    siteToggle.disabled = true;
-    toggleRow.style.opacity = '0.5';
+  const disableControls = () => {
+    disableToggle.disabled = true;
+    disableRow.style.opacity = '0.5';
     bigBossBtn.disabled = true;
+  };
+
+  // Big Boss is pointless on a site where the extension is turned off.
+  const reflectDisabledState = (isDisabled) => {
+    bigBossBtn.disabled = isDisabled;
   };
 
   const markBigBossActive = () => {
@@ -38,7 +44,7 @@
   const init = async () => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab || !tab.url) {
-      disableAll();
+      disableControls();
       showStatus('無法讀取此分頁');
       return;
     }
@@ -47,12 +53,12 @@
     try {
       url = new URL(tab.url);
     } catch (_e) {
-      disableAll();
+      disableControls();
       showStatus('此頁面不支援');
       return;
     }
     if (!SUPPORTED_PROTOCOLS.includes(url.protocol)) {
-      disableAll();
+      disableControls();
       showStatus('此頁面不支援（瀏覽器內建頁面）');
       return;
     }
@@ -61,18 +67,22 @@
     hostEl.textContent = host;
 
     const disabledHosts = await getDisabledHosts();
-    siteToggle.checked = !disabledHosts.includes(host);
+    const isDisabled = disabledHosts.includes(host);
+    disableToggle.checked = isDisabled;
+    reflectDisabledState(isDisabled);
 
     const badge = await chrome.action.getBadgeText({ tabId: tab.id });
     if (badge === BADGE_TEXT) markBigBossActive();
 
-    siteToggle.addEventListener('change', async () => {
+    disableToggle.addEventListener('change', async () => {
+      const disabledNow = disableToggle.checked;
       try {
         const current = await getDisabledHosts();
-        const next = siteToggle.checked
-          ? current.filter((h) => h !== host)
-          : [...current.filter((h) => h !== host), host];
+        const next = disabledNow
+          ? [...current.filter((h) => h !== host), host]
+          : current.filter((h) => h !== host);
         await chrome.storage.sync.set({ disabledHosts: next });
+        reflectDisabledState(disabledNow);
         reloadHint.hidden = false;
       } catch (e) {
         showStatus(`儲存失敗：${e.message}`);
@@ -101,7 +111,7 @@
   };
 
   init().catch((e) => {
-    disableAll();
+    disableControls();
     showStatus(`初始化失敗：${e.message}`);
   });
 })();

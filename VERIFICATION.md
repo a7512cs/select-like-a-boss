@@ -22,8 +22,9 @@ any change to core logic. Load via chrome://extensions → Load unpacked.
 
 ## Per-site Disable
 
-- [ ] Toggle off on one site → after reload, link-drag select is off there
-- [ ] Other sites are unaffected; toggling back on restores behavior
+- [ ] Check "在此網站停用" → Big Boss button greys out immediately
+- [ ] After reload, link-drag select no longer runs on that site
+- [ ] Other sites are unaffected; unchecking restores behavior after reload
 - [ ] chrome:// pages: popup shows "不支援" and controls are disabled
 
 ## Do-not-break list
