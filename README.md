@@ -1,6 +1,6 @@
 # select-like-a-boss
 
-[繁體中文](./README.zh-Hant.md)
+[繁體中文](./README-zh.md)
 
 A personal Chrome extension (Manifest V3) that makes any visible page text
 selectable — link text, and text that a site tries to block.
