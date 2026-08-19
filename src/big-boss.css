@@ -1,0 +1,7 @@
+/* Big Boss Mode: force every element to be selectable.
+   Inserted per-tab on demand with origin USER, so it outranks the
+   page's own !important rules. Gone on reload (one-shot by design). */
+* {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
