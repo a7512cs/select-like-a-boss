@@ -15,10 +15,29 @@ any change to core logic. Load via chrome://extensions → Load unpacked.
 
 ## Big Boss Mode
 
+CSS Blocking site:
+
 - [ ] https://interview.tw/c/Vemx : interview text is NOT selectable by default
 - [ ] Click icon → Big Boss button → text becomes selectable and copyable
+
+JS Blocking site (WP Content Copy Protection plugin):
+
+- [ ] https://vivianexplore.tw/taiwan-resorts/ : by default drag-select does
+      nothing, right click is blocked, Ctrl+C shows a "not allowed" message
+- [ ] Click icon → Big Boss button → drag-select, right click and Ctrl+C
+      all work again
+
+Clipboard Hijacking site:
+
+- [ ] https://vocus.cc/article/69fa0108fd897800012f08d1 : copy a sentence
+      from the article → the paste has the article URL appended
+- [ ] Click icon → Big Boss button → copy the same sentence → the paste is
+      just the sentence
+
+All three sites:
+
 - [ ] Icon shows the "BB" badge while active; button shows the active label
-- [ ] Reload the page → selection is blocked again, badge is gone
+- [ ] Reload the page → the site's blocking is back, badge is gone
 
 ## Per-site Disable
 

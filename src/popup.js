@@ -101,6 +101,13 @@
           files: ['src/big-boss.css'],
           origin: 'USER',
         });
+        // world MAIN: the JS Blocking handlers it clears are set by page
+        // scripts, invisible from the isolated world.
+        await chrome.scripting.executeScript({
+          target: { tabId: tab.id, allFrames: true },
+          files: ['src/big-boss.js'],
+          world: 'MAIN',
+        });
         await chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: BADGE_COLOR });
         await chrome.action.setBadgeText({ tabId: tab.id, text: BADGE_TEXT });
         markBigBossActive();
